@@ -15,7 +15,7 @@ export const SECONDS = 28;
 export const install = async (fps, logo) => {
     const { camera, figure, rig, morph, callouts, change, closeup } = window.demo;
     const controls = camera.script.cameraControls;
-    const { figures, figureOrder } = await import('/src/figures.js');
+    const { figures, figureOrder } = await import('../src/figures.js');
     const Vec3 = camera.getPosition().constructor;
     const Vec2 = controls.pitchRange.constructor;
     const $ = id => document.getElementById(id);
