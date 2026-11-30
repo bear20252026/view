@@ -5,20 +5,45 @@
     <!-- viewport-fit=cover: on iPhones the page runs under Safari's bars, which then take its colour
          (style.css keeps the controls clear of the screen's safe areas). -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <!-- The type and the album list, fetched at once rather than after the script has run. The build
          adds a preload for each album's startup artwork here too (vite.config.ts). -->
-    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/albums/collection.json" as="fetch" crossorigin />
+    <link rel="preload" href="./fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./albums/collection.json" as="fetch" crossorigin />
     <meta name="theme-color" content="#ebe3d4" />
     <meta name="description" content="Browse an artist's discography as CD jewel cases you can turn over and open." />
     <title>Discography</title>
+    <script type="module" crossorigin src="./assets/index-DknA_ofV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Co43Ah1z.css">
+    <link rel="modulepreload" href="./assets/RectAreaLightUniformsLib-CwxDPhaW.js" crossorigin>
+    <link rel="preload" as="image" href="./albums/its-blitz/disc-small.avif" type="image/avif" media="(max-width: 650px)">
+    <link rel="preload" as="image" href="./albums/its-blitz/cover-small.avif" type="image/avif" media="(max-width: 650px)">
+    <link rel="preload" as="image" href="./albums/its-blitz/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/its-blitz/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/the-alternative/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/the-alternative/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/mezzanine/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/mezzanine/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/feel-it-break/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/feel-it-break/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/citizen-of-glass/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/citizen-of-glass/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/mutter/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/mutter/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/without-you-im-nothing/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/without-you-im-nothing/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/the-now-now/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/the-now-now/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/surrender/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/surrender/cover.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/moon-safari/disc.avif" type="image/avif" media="(min-width: 651px)">
+    <link rel="preload" as="image" href="./albums/moon-safari/cover.avif" type="image/avif" media="(min-width: 651px)">
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
   </body>
 </html>
