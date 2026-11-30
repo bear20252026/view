@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GPU Grass Painter — Interactive Three.js Meadow & Brush Simulation</title>
-  <link rel="stylesheet" href="./style.css" />
+
+  <script type="module" crossorigin src="./assets/grass-Be42rtu8.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B7ErKaNS.js">
+  <link rel="stylesheet" crossorigin href="./assets/OrbitControls-B2fu1gcU.css">
 </head>
 <body class="grass-theme">
   <nav id="page-nav" aria-label="Simulation Switcher">
@@ -14,6 +17,6 @@
   <div id="canvas-container" aria-label="Interactive 3D GPU Grass Painter"></div>
   <aside id="ui-root" aria-label="Brush, Grass, and Lighting Controls"></aside>
   <div id="hud-hint" aria-live="polite"></div>
-  <script type="module" src="./src/grassMain.js"></script>
+
 </body>
 </html>
