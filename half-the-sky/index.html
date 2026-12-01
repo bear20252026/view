@@ -2694,7 +2694,7 @@ wall.addEventListener('pointermove', e => {
 wall.addEventListener('pointerup', e => {
   dragging = false;
   wall.classList.remove('dragging');
-  if (moved < 6) {
+  if (moved < (e.pointerType === 'touch' ? 16 : 6)) {
     /* pointer capture retargets the event to #wall itself,
        so locate the tile under the cursor instead of via e.target */
     const tile = document.elementFromPoint(e.clientX, e.clientY)?.closest('.tile');
@@ -2806,7 +2806,9 @@ const focusTint = focusEl.querySelector('.tint-img');
 
 let focusWi = null;   /* who the portrait on screen currently is */
 
+let focusOpenedAt = 0;
 function openFocus(wi, tileEl, withProfile = true) {
+  focusOpenedAt = performance.now();
   const w = women[wi];
   focusWi = wi;
   const f = w.fit || {s:1,dx:0,dy:0};
@@ -2856,7 +2858,17 @@ function closeFocus() {
   if (wasBeforeHer && chatPersona) returnToClio();
 }
 
-veil.addEventListener('click', () => { closeFocus(); closePanel(); });
+/* 触摸端：pointerup 之后浏览器还会补发一次 click，而这时遮罩已经盖住屏幕，
+   那次 click 会落在遮罩上把刚打开的简介立刻关掉。改为 pointerdown 关闭，
+   并忽略刚打开 450ms 内的输入。 */
+function veilClose(e) {
+  if (performance.now() - focusOpenedAt < 450) return;
+  if (e && e.type === 'pointerdown') e.preventDefault();
+  closeFocus();
+  closePanel();
+}
+veil.addEventListener('pointerdown', veilClose);
+veil.addEventListener('click', (e) => { if (e.detail === 0) veilClose(e); });
 
 /* ── Panel ───────────────────────────────────────────── */
 const panel = document.getElementById('panel');
