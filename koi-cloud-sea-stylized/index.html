@@ -119,6 +119,8 @@ body.noui #uiBack{display:grid}
   #views{bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 
+    canvas{touch-action:none;-webkit-user-select:none;user-select:none}
+    html,body{overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -917,11 +919,44 @@ function gotoView(i){
   const kEl=document.querySelector('#cap .k'),dEl=document.querySelector('#cap .d'); kEl.style.opacity=0;dEl.style.opacity=0;
   setTimeout(()=>{kEl.textContent=v.n;dEl.textContent=v.d;kEl.style.opacity=1;dEl.style.opacity=1;},260);
 }
+/* input — pointer events, touch capable */
 let dragging=false,lastX=0,lastY=0,idle=0;
-renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;idle=0;});
-addEventListener('pointerup',()=>dragging=false);
-addEventListener('pointermove',e=>{ if(!dragging) return; rig.tth-=(e.clientX-lastX)*0.0052; rig.tph=clamp(rig.tph-(e.clientY-lastY)*0.0042,0.22,1.86); lastX=e.clientX;lastY=e.clientY;idle=0; });
-renderer.domElement.addEventListener('wheel',e=>{ e.preventDefault(); rig.tr=clamp(rig.tr*Math.exp(e.deltaY*0.00085),42,520); idle=0; },{passive:false});
+const pts=new Map(); let pinchD=0;
+const cvs=renderer.domElement;
+cvs.style.touchAction='none';
+const pinchDist=()=>{const a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);};
+cvs.addEventListener('pointerdown',e=>{
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{ cvs.setPointerCapture(e.pointerId); }catch(_){}
+  if(pts.size===1){ dragging=true; lastX=e.clientX; lastY=e.clientY; }
+  else { dragging=false; pinchD = pts.size===2 ? pinchDist() : 0; }
+  idle=0;
+});
+const endP=e=>{
+  pts.delete(e.pointerId);
+  if(pts.size===0){ dragging=false; pinchD=0; }
+  else { const p=[...pts.values()][0]; dragging=true; lastX=p.x; lastY=p.y; pinchD=0; }
+};
+cvs.addEventListener('pointerup',endP);
+cvs.addEventListener('pointercancel',endP);
+addEventListener('pointerup',endP);
+addEventListener('pointercancel',endP);
+cvs.addEventListener('pointermove',e=>{
+  if(pts.has(e.pointerId)) pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  idle=0;
+  if(pts.size>=2){
+    if(pts.size===2&&pinchD>0){ const d=pinchDist(); rig.tr=clamp(rig.tr*(pinchD/d),42,520); pinchD=d; }
+    return;
+  }
+  if(!dragging) return;
+  const kx = e.pointerType==='touch' ? 0.0074 : 0.0052;
+  const ky = e.pointerType==='touch' ? 0.0060 : 0.0042;
+  rig.tth -= (e.clientX-lastX)*kx;
+  rig.tph = clamp(rig.tph - (e.clientY-lastY)*ky, 0.22, 1.86);
+  lastX=e.clientX; lastY=e.clientY;
+});
+cvs.addEventListener('wheel',e=>{ e.preventDefault(); rig.tr=clamp(rig.tr*Math.exp(e.deltaY*0.00085),42,520); idle=0; },{passive:false});
+window.__koiView=()=>({th:+rig.tth.toFixed(3),ph:+rig.tph.toFixed(3),r:+rig.tr.toFixed(1),pts:pts.size});
 addEventListener('keydown',e=>{ if(e.key>='1'&&e.key<='5') gotoView(+e.key-1); if(e.code==='Space'){e.preventDefault();toggle('swOrbit');} if(e.key==='h'||e.key==='H') document.body.classList.toggle('noui'); });
 function toggle(id){
   const el=document.getElementById(id), on=!el.classList.contains('on'); el.classList.toggle('on',on);
