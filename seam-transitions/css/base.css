@@ -80,6 +80,7 @@ ul {
 
 /* Frame ------------------------------------------------------------------ */
 
+/* The seams sit under the page and peel it away with it.
    away with it, so the seams never pass under it. Along the top: the
    title, links and tags and, on the live site, the sponsor on the right
    (#cdawrap, put in the frame by Codrops' sponsor script). Under the title,
@@ -433,8 +434,16 @@ ul {
     grid-template-areas: 'title' 'demos' 'links' 'tags' 'sponsor' '.';
   }
 
+  /* 11 个变体编号如果排成一行，最小内容宽度会把整页顶到 1300px 以上，
+     手机浏览器于是自动缩小整页（innerWidth 变成 1376，字全变小）。改成两行。 */
   .frame__demos {
+    grid-template-columns: repeat(6, auto);
     margin-top: 4px;
+  }
+
+  .frame__links {
+    flex-wrap: wrap;
+    row-gap: 4px;
   }
 
   .frame #cdawrap {
