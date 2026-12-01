@@ -2575,7 +2575,7 @@ function setLoved(v,quiet){ heart.setAttribute('aria-pressed',v); try{ localStor
   if(v){ const r=heart.getBoundingClientRect(); twinkleAt(r.left+r.width/2,r.top+r.height/2); track('love'); } }
 heart.onclick=()=>setLoved(heart.getAttribute('aria-pressed')!=='true');
 { let was=false; try{ was=localStorage.getItem('sbd-loved')==='1'; }catch(_){} if(qs.get('loved')!==null) was=qs.get('loved')!=='0'; setLoved(was,true); }
-document.querySelector('.credit a').addEventListener('click',()=>track('x_link'));
+document.querySelector('.credit a')?.addEventListener('click',()=>track('x_link'));
 // The page speaks four languages. Every word it prints is here, a language to a block (the gowns' English names and stories
 // stay with OUTFITS and GOWNS below). The fonts in assets/fonts hold exactly these characters: after changing any wording,
 // run assets/fonts/subset.py.
