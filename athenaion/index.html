@@ -11,6 +11,7 @@
     #hud { position: fixed; left: 12px; bottom: 10px; color: #e8e2d4; font: 12px/1.4 ui-monospace, Consolas, monospace;
            background: rgba(10, 12, 16, 0.55); padding: 8px 10px; border-radius: 6px; pointer-events: none; white-space: pre; }
     #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #e8e2d4; font: 15px ui-monospace, Consolas, monospace; }
+    #loading-hint { position: fixed; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); max-width: 78vw; text-align: center; color: #8d8778; font: 12px/1.6 ui-monospace, Consolas, monospace; }
   </style>
   <script type="importmap">
     {
@@ -23,6 +24,21 @@
 </head>
 <body>
   <div id="loading">building the world…</div>
+  <div id="loading-hint">首次进入会在本机生成整座卫城，通常需要 1–2 分钟，请不要关闭页面。</div>
+  <script>
+    (() => {
+      const el = document.getElementById('loading');
+      const hint = document.getElementById('loading-hint');
+      const t0 = Date.now();
+      const zh = /^zh/i.test(navigator.language);
+      if (hint && !zh) hint.textContent = 'The whole acropolis is generated in your browser on first visit — this usually takes 1–2 minutes. Please keep this tab open.';
+      const tick = setInterval(() => {
+        if (!el || !el.isConnected) { clearInterval(tick); return; }
+        const s = Math.round((Date.now() - t0) / 1000);
+        el.textContent = (zh ? '正在生成场景… ' : 'building the world… ') + s + 's';
+      }, 1000);
+    })();
+  </script>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
